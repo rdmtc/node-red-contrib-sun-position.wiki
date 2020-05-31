@@ -1,5 +1,3 @@
-## Installation
-
 General Installation from command line:
 `npm install node-red-contrib-sun-position`
 
