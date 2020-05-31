@@ -18,11 +18,10 @@ This is not an error, it hides only that the node needs to be opened, saved and 
 
 ## Table of contents
 
-[Home](Home)
+General
+  - [Home](Home)
   - [Information on Version changes](Home#information-on-version-changes)
   - [Installation and Preconditions](Installation)
-
-General
   - [Saving resources](general#saving-resources)
   - [second based accuracy](general#second-based-accuracy)
 
