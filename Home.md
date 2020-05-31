@@ -17,7 +17,7 @@ This is not an error, it hides only that the node needs to be opened, saved and 
 
 ## Table of contents
 
-  - [Installation](setup-installation)
+  - [Installation](installation)
   - [General](#general-main)
     - [Saving resources](#saving-resources)
     - [second based accuracy](#second-based-accuracy)
