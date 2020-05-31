@@ -12,16 +12,16 @@ A simple node that routes messages depending on the time. If the current time fa
 ![within-time-settings](https://user-images.githubusercontent.com/12692680/57134525-b62e5800-6da6-11e9-9946-2c6873592026.png)
 
 - **Position** connects to the central configuration node, which contains the current position, but also handles internal shared functions
-- **Start time** defines the start time of the time range with with different [configuration possibilities](base_functions.md#times-definitions)
+- **Start time** defines the start time of the time range with with different [configuration possibilities](Base-Functions#times-definitions)
   - **Start Offset** allows to define a positive or negative offset in *seconds*, *minutes* or *hours* to the given **Start Time**. This will be useful for sun based times.
-- **End time** defines the end time of the time range with with different [configuration possibilities](base_functions.md#times-definitions)
+- **End time** defines the end time of the time range with with different [configuration possibilities](Base-Functions#times-definitions)
   - **End Offset** allows to define a positive or negative offset in *seconds*, *minutes* or *hours* to the given **End Time**. This will be useful for sun based times.
 
-- **Alternate start time** _optional_ defines an alternate start time of the time range which will be used if the [conditions](base_functions.md#conditions) matches. This can be used for different times for example of holidays.
+- **Alternate start time** _optional_ defines an alternate start time of the time range which will be used if the [conditions](Base-Functions#conditions) matches. This can be used for different times for example of holidays.
   - **Start time** alternate start time
   - **Start Offset** offset for the alternate start time
 
-- **Alternate end time** _optional_ defines an alternate end time of the time range which will be used if the [conditions](base_functions.md#conditions) matches. This can be used for different times for example of holidays.
+- **Alternate end time** _optional_ defines an alternate end time of the time range which will be used if the [conditions](Base-Functions#conditions) matches. This can be used for different times for example of holidays.
   - **End time** alternate end time
   - **End Offset** offset for the alternate end time
 
