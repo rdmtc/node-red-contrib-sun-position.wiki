@@ -1,7 +1,4 @@
 [Home](Home)
-  - [Information on Version changes](Home#information-on-version-changes)
-  - [Saving resources](Home#saving-resources)
-  - [second based accuracy](Home#second-based-accuracy)
 
 [Installation and Preconditions](Installation)
 
