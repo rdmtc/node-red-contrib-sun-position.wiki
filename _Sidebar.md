@@ -1,12 +1,14 @@
 [Home](Home)
   - [Information on Version changes](Home#information-on-version-changes)
   - [Installation and Preconditions](Installation)
-  - General
-    - [Saving resources](general#saving-resources)
-    - [second based accuracy](general#second-based-accuracy)
-  - [base functions for all (or the most of the nodes)](base-functions-for-all-or-the-most-of-the-nodes)
 
-- Implemented Nodes
+General
+  - [Saving resources](general#saving-resources)
+  - [second based accuracy](general#second-based-accuracy)
+
+[base functions for all (or the most of the nodes)](base-functions-for-all-or-the-most-of-the-nodes)
+
+Implemented Nodes
   - [sun-position](node-sun-position)
   - [moon-position](node-moon-position)
   - [time-inject](node-time-inject)
