@@ -5,7 +5,7 @@
 
 [Installation and Preconditions](Installation)
 
-[base functions](Base-Functions) for all (or the most of the nodes)
+[base functions](Base-Functions)
 
 Implemented Nodes
   - [sun-position](sun-position)
