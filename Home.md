@@ -18,12 +18,12 @@ This is not an error, it hides only that the node needs to be opened, saved and 
 
 ## Table of contents
 
-General
-  - [Home](Home)
+[Home](Home)
   - [Information on Version changes](Home#information-on-version-changes)
-  - [Installation and Preconditions](Installation)
   - [Saving resources](Home#saving-resources)
   - [second based accuracy](Home#second-based-accuracy)
+
+[Installation and Preconditions](Installation)
 
 [base functions for all (or the most of the nodes)](base-functions-for-all-or-the-most-of-the-nodes)
 
