@@ -22,8 +22,8 @@ General
   - [Home](Home)
   - [Information on Version changes](Home#information-on-version-changes)
   - [Installation and Preconditions](Installation)
-  - [Saving resources](general#saving-resources)
-  - [second based accuracy](general#second-based-accuracy)
+  - [Saving resources](Home#saving-resources)
+  - [second based accuracy](Home#second-based-accuracy)
 
 [base functions for all (or the most of the nodes)](base-functions-for-all-or-the-most-of-the-nodes)
 
@@ -38,3 +38,14 @@ Implemented Nodes
   - [clock-timer](#clock-timer)
 
 [CHANGELOG](https://github.com/rdmtc/node-red-contrib-sun-position/blob/master/CHANGELOG.md)
+
+
+## General
+
+### Saving resources
+
+The nodes are designed to do not calculate time events with every arriving message or with an interval every x time. This is to be able to handle a huge amount of messages also on even on computers with low resources.
+
+### second based accuracy
+
+The nodes are designed to be accurate to seconds. This means it was designed to turn on/off at exact given second. Other timers often work using intervals where they check your schedule only once a minute or even less. This means when you want something to come on at 08:00am, it may actually not come on until 30 seconds later. This nodes does not have this problem, it will come on at exactly 08:00:00am.
