@@ -15,13 +15,13 @@ A simple node that routes messages depending on the time. If the current time fa
 
 - **Position** connects to the central configuration node, which contains the current position, but also handles internal shared functions
 - **Input** defines the input parameter for the time stamp
-  - **parse format** defines the format for the input parameter, more information see [input parse formats](base_functions.md#input-parse-formats).
+  - **parse format** defines the format for the input parameter, more information see [input parse formats](Base-Functions#input-parse-formats).
   - **Offset** allows to define a positive or negative offset to the given **Input Time**.
 - **compare with** here can be defined various definitions of times to which the input time should be compared.
   - **operator** Drop down to define operator
   - **compare type** allows to define what parts of the time string should be compared. Default is a comparison of the complete timestamp. But it is possible to only compare a pat like the only the year.
   - **time** defines where the time to which should be compared comes from
-  - **parse format** defines the format for the time to compare, more information see [input parse formats](base_functions.md#input-parse-formats).
+  - **parse format** defines the format for the time to compare, more information see [input parse formats](Base-Functions#input-parse-formats).
   - **Offset** allows to define a positive or negative offset to the given time.
-  - **limitation** here it is possible to additionally define a parameter. if defined this comparison will only be made if the [conditions](base_functions.md#conditions) matches.
+  - **limitation** here it is possible to additionally define a parameter. if defined this comparison will only be made if the [conditions](Base-Functions#conditions) matches.
 - **result** allows to write the **Input time** to a parameter in a different format. Without defining any **compare with**, the node allows by only defining input and result parameter a simply time format conversation.
