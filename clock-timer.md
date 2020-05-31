@@ -29,7 +29,7 @@ Used to control a flow time based with many possibilities. This can be used to s
 
 ### The node
 
-The node was created out of the desire to be able to use the [blind-control node](blind_control.md) also for dimmers or other use-cases. So this node is a simplified [blind-control node](blind_control.md) without sun based control. In contrast, this node offers the possibility to have any payload.
+The node was created out of the desire to be able to use the [blind-control node](blind-control) also for dimmers or other use-cases. So this node is a simplified [blind-control node](blind-control) without sun based control. In contrast, this node offers the possibility to have any payload.
 
 ### Node settings
 
@@ -224,7 +224,7 @@ The rules in the range between the last to rule and the first rule are evaluated
 
 ### rules example
 
-For examples, please see [blind control](blind_control.md). The clock-timer node is very similar to the blind-control node.
+For examples, please see [blind control](blind-control). The clock-timer node is very similar to the blind-control node.
 
 ### time rules additional constraints
 
@@ -252,7 +252,7 @@ All constraints are additive. Pleas careful to that, that means it is possible t
 
 ## Samples
 
-For examples, please see [blind control](blind_control.md). The clock-timer node is very similar to the blind-control node.
+For examples, please see [blind control](blind-control). The clock-timer node is very similar to the blind-control node.
 
 ## Other
 
