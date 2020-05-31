@@ -13,9 +13,9 @@ Injects a message into a flow either manually or at timestamps which can also de
 
 - **Position** connects to the central configuration node, which contains the current position, but also handles internal shared functions
 - **Payload** defines the payload of the message object send to the output
-  - Compared to the standard inject node, this node has more options for the payload see [Possible Node Output Formats](base_functions.md#possible-node-output-formats) for these options.
+  - Compared to the standard inject node, this node has more options for the payload see [Possible Node Output Formats](Base-Functions#possible-node-output-formats) for these options.
 - **Topic** defines the topic of the send message
-- **Time** An optional property that can be [configured](base_functions.md#times-definitions) when the inject node should emit a message on that timestamp.
+- **Time** An optional property that can be [configured](Base-Functions#times-definitions) when the inject node should emit a message on that timestamp.
   - if a time is choose additional settings available
   ![image](https://user-images.githubusercontent.com/12692680/75716979-8c98d280-5cd0-11ea-9563-5375b7bac53e.png)
   - **Offset** An optional property which is only available if an time is chosen. The offset can be a positive or negative and defines a time offset to the chosen time.
@@ -25,14 +25,14 @@ Injects a message into a flow either manually or at timestamps which can also de
   - **valid date range** There can be defined if the message should be only emitted between two dates. The defined year will be ignored. There are two options:
     - starting day.month is less than end day.month - then the start and end date will be every time the current year
     - end day.month is less than start day.month then the message will be send this year from 1.1. to end month and year and from starting date to end month and day next year
-- **Property** _optional_ here can be defined a [condition](base_functions.md#conditions) under which a alternate time should be used.
+- **Property** _optional_ here can be defined a [condition](Base-Functions#conditions) under which a alternate time should be used.
 - **Alternate time** _optional_ defines an alternate start time which will be used if the condition applies. This can be used for different times for example of holidays/weekend.
 
 - **Additional Inject on Start** If this checkbox is set the inject node can emit the message on Node-Red Start or on any deploy of this node. There can be defined a delay after the emit should be done. This can be useful for initializing any flow.
 
 - **Set additional** With this selection you can
   - set __global__, __flow__ context or set additional property of the message object (if the property is __payload__ the payload will be overridden.)
-  - for any timestamp properties like __timestamp__, __sun time__, __moon time__ there are a lot of possibilities to influence this. You can add an offset or select the days wherefore the timestamp should be calculated. The output format could be Unix, ECMA timestamp, object or the time difference between timestamp and emit the message. This is useful to to send a payload of true on sunset with an additional message property as __on time__ with the seconds until sunrise. see  [Possible Node Output Formats](base_functions.md#possible-node-output-formats) for possible information
+  - for any timestamp properties like __timestamp__, __sun time__, __moon time__ there are a lot of possibilities to influence this. You can add an offset or select the days wherefore the timestamp should be calculated. The output format could be Unix, ECMA timestamp, object or the time difference between timestamp and emit the message. This is useful to to send a payload of true on sunset with an additional message property as __on time__ with the seconds until sunrise. see  [Possible Node Output Formats](Base-Functions#possible-node-output-formats) for possible information
 
 #### time-inject - Node Input
 
