@@ -164,7 +164,7 @@ under the simplest assumption starting from the bearing representing the perpend
 
 ![blind-control-settings-9](https://user-images.githubusercontent.com/12692680/57453639-30f3e900-7267-11e9-9fbe-6688d075b988.png)
 
-- **oversteer**, **oversteer Operator**, **Threshold** allows to define a blind position which should be used in a given [condition](README.md#conditions) to be used instead of the calculated value by the sun. Typical use-case is a weather condition but it is not limited to that.
+- **oversteer**, **oversteer Operator**, **Threshold** allows to define a blind position which should be used in a given [condition](Base-Functions#conditions) to be used instead of the calculated value by the sun. Typical use-case is a weather condition but it is not limited to that.
   - the value for **Threshold** can only be entered if needed by selected **operator**
   - Example: If the **oversteer** is a property which contains a numerical value representing the percentage of sky occluded by clouds and an operator *greater than or equal* is used with a **Threshold** a numerical value representing the maximum percentage of sky occluded by clouds. Then if the **oversteer** value exceeds the **Threshold** the **blind position** will be used instead of the position calculated by the sun.
   - If the values of **oversteer** or **Threshold** comes from a message object and the value can not be determined, the value is taken at which the value could be determined last. If there is no previous value a error will be thrown otherwise only a log output. To thus the message property not needs to be available in all incoming messages.
@@ -397,7 +397,7 @@ starting from midnight the following rule will be used:
   - the earliest (minimum) means if the time of *civilDawn* is early than 6:30, the time of 6:30 will be used.
 - the rule 2 will results in a blind position of closed *until* *civilDawn* or but at the earliest until 7:30
 ![blind-control-rules-1b](https://user-images.githubusercontent.com/12692680/68092236-5c0f6c00-fe89-11e9-82d5-952e23bbeac1.png)
-  - but only if the [condition](README.md#conditions) `global.dayInfo.isWeekendOrHoliday === true` matches
+  - but only if the [condition](Base-Functions#conditions) `global.dayInfo.isWeekendOrHoliday === true` matches
   - and if the time of the second until rule is greater than the time of the first rule.
 
 then lets look at the from rules:
@@ -408,7 +408,7 @@ starting from a defined time the following rule will be used:
 - *from* *civilDusk* the rule 3 results in a blind position of closed but at latest until 22:35
 ![blind-control-rules-2a](https://user-images.githubusercontent.com/12692680/68092318-274fe480-fe8a-11e9-8e88-81b3f8849152.png)
   - the latest (maximum) means if the time of *civilDusk* is later than 22:35, the time of 22:35 will be used.
-  - the rule will be only used, if the [condition](README.md#conditions) `global.dayInfo.isWeekendOrHoliday === false` matches
+  - the rule will be only used, if the [condition](Base-Functions#conditions) `global.dayInfo.isWeekendOrHoliday === false` matches
   - ans the rule will be only used if the resulting time is lower than a time of a following *from* rule
 - *from* 23:15 until midnight the rule 4 results in a blind position of closed
 ![blind-control-rules-2b](https://user-images.githubusercontent.com/12692680/68092401-f91ed480-fe8a-11e9-9799-dac643f963a9.png)
