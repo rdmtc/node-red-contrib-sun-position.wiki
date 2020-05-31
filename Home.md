@@ -25,15 +25,15 @@ This is not an error, it hides only that the node needs to be opened, saved and 
 
 [Installation and Preconditions](Installation)
 
-[base functions for all (or the most of the nodes)](base-functions-for-all-or-the-most-of-the-nodes)
+[base functions](Base-Functions) for all (or the most) of the nodes
 
 Implemented Nodes
-  - [sun-position](node-sun-position)
-  - [moon-position](node-moon-position)
-  - [time-inject](node-time-inject)
-  - [within-time](node-within-time)
-  - [time-comp](node-time-comp)
-  - [time-span](node-time-span)
+  - [sun-position](sun-position)
+  - [moon-position](moon-position)
+  - [time-inject](time-inject)
+  - [within-time](within-time)
+  - [time-comp](time-comp)
+  - [time-span](time-span)
   - [blind-control](#blind-control)
   - [clock-timer](#clock-timer)
 
