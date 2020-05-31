@@ -15,10 +15,10 @@ A simple node that routes messages depending on the time. If the current time fa
 
 - **Position** connects to the central configuration node, which contains the current position, but also handles internal shared functions
 - **Input 1** defines the first input parameter for the time span calculation
-  - **parse format** defines the format for the first input parameter, more information see [input parse formats](base_functions.md#input-parse-formats).
+  - **parse format** defines the format for the first input parameter, more information see [input parse formats](Base-Functions#input-parse-formats).
   - **Offset** allows to define a positive or negative offset to the given **Input 1 Time**.
 - **Input 2** defines the second input parameter for the time span calculation
-  - **parse format** defines the format for the second input parameter, more information see [input parse formats](base_functions.md#input-parse-formats).
+  - **parse format** defines the format for the second input parameter, more information see [input parse formats](Base-Functions#input-parse-formats).
   - **Offset** allows to define a positive or negative offset to the given **Input 2 Time**.
 - **compare with** here can be defined various time spams to which the time span between timestamp of input 1 and input 2 should be compared.
   - **operator** Drop down to define operator for comparison
