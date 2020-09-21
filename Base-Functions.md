@@ -255,6 +255,18 @@ String as one of the following formats:
 - `00:00pm ... 12:59pm` 12h Format
 - `00:00:00pm ... 12:59:00pm` 12h Format with seconds
 
+if it is an object, the following property's will be used if existing:
+  - now
+  - date
+  - time
+  - ts
+  - lc
+  - lc
+  - payload
+  - timeStamp
+  - created
+  - changed
+
 **Offsets:**
 The start and end time can have an offset. This is specified in seconds,minutes or hours:
 
