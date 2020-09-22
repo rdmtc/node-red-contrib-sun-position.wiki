@@ -251,12 +251,14 @@ any message, flow or global property which contain any of the following types:
 - Integer which is a [Unix Time Stamp](http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap04.html#tag_04_16) representing the number of milliseconds since January 1, 1970, 00:00:00 UTC, with leap seconds ignored.
 - String value representing a valid JavaScript date-string.
 
-String as one of the following formats:
+String as one of the following formats (upper/lowercase of pm or utc doesn't mater):
 
-- `00:00 ... 23:59` 24h Format
-- `00:00:00 ... 23:59:00` 24h Format with seconds
-- `00:00pm ... 12:59pm` 12h Format
-- `00:00:00pm ... 12:59:00pm` 12h Format with seconds
+- `00:00` to  `23:59` 24h Format
+- `00:00:00` to  `23:59:00` 24h Format with seconds
+- `00:00pm` to `12:59pm` 12h Format
+- `00:00:00pm` to `12:59:00pm` 12h Format with seconds
+- `00:00utc` to `23:59utc` 24h Format in UTC
+- `00:00:00utc` to `23:59:00utc` 24h Format with seconds in UTC
 
 if it is an object, the following property's will be used if existing:
   - now
