@@ -260,17 +260,6 @@ String as one of the following formats (upper/lowercase of pm or utc doesn't mat
 - `00:00utc` to `23:59utc` 24h Format in UTC
 - `00:00:00utc` to `23:59:00utc` 24h Format with seconds in UTC
 
-if it is an object, the following property's will be used if existing:
-  - now
-  - date
-  - time
-  - ts
-  - lc
-  - payload
-  - timeStamp
-  - created
-  - changed
-
 **Offsets:**
 The start and end time can have an offset. This is specified in seconds,minutes or hours:
 
