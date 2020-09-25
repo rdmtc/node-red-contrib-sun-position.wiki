@@ -266,7 +266,6 @@ if it is an object, the following property's will be used if existing:
   - time
   - ts
   - lc
-  - lc
   - payload
   - timeStamp
   - created
