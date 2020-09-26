@@ -19,7 +19,7 @@ Implemented Nodes
   - [within-time](within-time)
   - [time-comp](time-comp)
   - [time-span](time-span)
-  - [blind-control](#blind-control)
-  - [clock-timer](#clock-timer)
+  - [blind-control](blind-control)
+  - [clock-timer](clock-timer)
 
 [CHANGELOG](https://github.com/rdmtc/node-red-contrib-sun-position/blob/master/CHANGELOG.md)
