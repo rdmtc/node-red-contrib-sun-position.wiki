@@ -30,9 +30,11 @@ A simple node that routes messages depending on the time. If the current time fa
   - **End Offset** offset for the alternate end time
 
 #### time limit used from external
-Starting from version 1.2.0 the time limit can also be given by a msg property, flow or global context or an Environment variable.
+Starting from version 1.2.0 the time limit can also be given by a message property, flow or global context, an Environment variable, a json object or a jsonata expression.
+![image](https://user-images.githubusercontent.com/12692680/94609886-b5ea0300-029f-11eb-8d8a-3b859288112d.png)
+![image](https://user-images.githubusercontent.com/12692680/94610112-1416e600-02a0-11eb-8528-3e327d9e6c1e.png)
 
-The given property must be an object with the following properties:
+The given property/data must result in a valid javascript object with one or more of the following properties:
   - `days` an array which can contains the number 0 (sunday), 1 (monday) to 6 (saturday)
     - If this property is not defined in the object the default (all days) will be used.
   - `months` an array which can contains the number 0 (january), 2 (february) to 11 (december)
