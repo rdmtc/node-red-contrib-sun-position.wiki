@@ -5,7 +5,7 @@
 [{"id":"bd9bd279.302eb","type":"inject","z":"de4e9c38.0d942","name":"","topic":"","payload":"","payloadType":"date","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":120,"y":1180,"wires":[["b5c283be.eb945"]]},{"id":"273eb4cb.2715fc","type":"debug","z":"de4e9c38.0d942","name":"out1","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"true","x":590,"y":1180,"wires":[]},{"id":"78f068d6.2fe9f8","type":"debug","z":"de4e9c38.0d942","name":"out2","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"true","x":590,"y":1220,"wires":[]},{"id":"b5c283be.eb945","type":"within-time-switch","z":"de4e9c38.0d942","name":"","positionConfig":"bdf7c4a.9ca6c38","startTime":"7:00","startTimeType":"entered","startOffset":0,"startOffsetMultiplier":"60","endTime":"9:00","endTimeType":"entered","endOffset":0,"endOffsetMultiplier":"60","property":"","propertyType":"none","startTimeAlt":"","startTimeAltType":"none","startOffsetAlt":0,"startOffsetAltMultiplier":"60","endTimeAlt":"","endTimeAltType":"none","endOffsetAlt":0,"endOffsetAltMultiplier":"60","x":330,"y":1180,"wires":[["273eb4cb.2715fc"],["78f068d6.2fe9f8"]]},{"id":"bdf7c4a.9ca6c38","type":"position-config","z":"","name":"","longitude":"13.71587","latitude":"51.01732","angleType":"deg"}]
 ```
 
-#### within-time - Node settings
+## within-time - Node settings
 
 A simple node that routes messages depending on the time. If the current time falls within the range specified in the node configuration, the message is routed to output 1. Otherwise the message is routed to output 2.
 
@@ -29,7 +29,51 @@ A simple node that routes messages depending on the time. If the current time fa
   - **End time** alternate end time
   - **End Offset** offset for the alternate end time
 
-#### time limit used from external
+## node output
+
+The output will be the ingoing message to output 1 if in the time or 2 if not in the time.
+
+Additional in the message two properties will be set:
+ - `withinTimeStart` - an object of the the time information of the start time stamp which was used
+ - `withinTimeEnd` - an object of the the time information of the end time stamp which was used
+ - `withinTime` - a *boolean* which is *true* if the message is in the time (was send to output 1) or *false* out of time (was send to output 2)
+
+### Example:
+```json
+{
+	"_msgid": "e34d667a.72cc58",
+	"payload": false,
+	"topic": "",
+	"_srcid": "fd57f8a8.fba618",
+	"_ts": 1601414185682,
+	"withinTimeStart": {
+		"value": "2020-09-29T05:39:16.728Z",
+		"ts": 1601355856728.132,
+		"name": "sunrise",
+		"elevation": -0.833,
+		"julian": 2459121.7113047238,
+		"valid": true,
+		"pos": 7,
+		"fix": true,
+		"id": 20356728
+	},
+	"withinTimeEnd": {
+		"value": "2020-09-29T16:49:37.280Z",
+		"ts": 1601398177280.3171,
+		"name": "sunset",
+		"elevation": -0.833,
+		"julian": 2459122.2011259296,
+		"valid": true,
+		"pos": 13,
+		"fix": true,
+		"id": 60577280
+	},
+	"withinTime": false
+}
+```
+
+
+### time limit used from external
 Starting from version 1.2.0 the time limit can also be given by a message property, flow or global context, an Environment variable, a json object or a jsonata expression.
 ![image](https://user-images.githubusercontent.com/12692680/94609886-b5ea0300-029f-11eb-8d8a-3b859288112d.png)
 ![image](https://user-images.githubusercontent.com/12692680/94610112-1416e600-02a0-11eb-8528-3e327d9e6c1e.png)
