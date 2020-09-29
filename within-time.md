@@ -9,13 +9,17 @@
 
 A simple node that routes messages depending on the time. If the current time falls within the range specified in the node configuration, the message is routed to output 1. Otherwise the message is routed to output 2.
 
-![within-time-settings](https://user-images.githubusercontent.com/12692680/57134525-b62e5800-6da6-11e9-9946-2c6873592026.png)
+![within-time-settings](https://user-images.githubusercontent.com/12692680/94604828-81bf1400-0298-11eb-97ff-5633df56aa82.png)
 
-- **Position** connects to the central configuration node, which contains the current position, but also handles internal shared functions
+- **configuration** connects to the central configuration node, which contains the current position, but also handles internal shared functions
 - **Start time** defines the start time of the time range with with different [configuration possibilities](Base-Functions#times-definitions)
   - **Start Offset** allows to define a positive or negative offset in *seconds*, *minutes* or *hours* to the given **Start Time**. This will be useful for sun based times.
 - **End time** defines the end time of the time range with with different [configuration possibilities](Base-Functions#times-definitions)
   - **End Offset** allows to define a positive or negative offset in *seconds*, *minutes* or *hours* to the given **End Time**. This will be useful for sun based times.
+
+- **limit time** allows to define days, months, a date range or special days, where the time should be valid. If the time is not a valid time, (example it is on a day or month not checked), the messsage is always routed to output 2.
+  - the time limit is always evaluated first. All other time7alternate time settings will only be evaluated if the time is valid, so only one time limit setting exists for all.
+  - The time limit can also be given by a msg property, flow or global context or an Environment variable. See below for more information.
 
 - **Alternate start time** _optional_ defines an alternate start time of the time range which will be used if the [conditions](Base-Functions#conditions) matches. This can be used for different times for example of holidays.
   - **Start time** alternate start time
@@ -25,5 +29,52 @@ A simple node that routes messages depending on the time. If the current time fa
   - **End time** alternate end time
   - **End Offset** offset for the alternate end time
 
-- **resend start** If this checkbox is checked and a message arrived outside of time, this message will be additional send again some milliseconds after next start time point. This option is only for fixed time definitions available.
-- **resend end** If this checkbox is checked and a message arrived within time, this message will be additional send again some milliseconds after next end time point. This option is only for fixed time definitions available.
+#### time limit used from external
+Starting from version 1.2.0 the time limit can also be given by a msg property, flow or global context or an Environment variable.
+
+The given property must be an object with the following properties:
+  - `days` an array which can contains the number 0 (sunday), 1 (monday) to 6 (saturday)
+    - If this property is not defined in the object the default (all days) will be used.
+  - `months` an array which can contains the number 0 (january), 2 (february) to 11 (december)
+    - If this property is not defined in the object the default (all month) will be used.
+  - `onlyOddDays` an boolean, if true only odd days should be used. 
+    - If this property is not defined in the object the default (false) will be used.
+  - `onlyEvenDays` an boolean, if true only even days should be used.
+    - If this property is not defined in the object the default (false) will be used.
+  - `startDate` and `endDate` a valid date of the format:
+    - An integer value representing the number of milliseconds since January 1, 1970, 00:00:00 UTC (the ECMAScript epoch, equivalent to the UNIX epoch), with leap seconds ignored. Keep in mind that most UNIX Timestamp functions are only accurate to the nearest second.
+    - A string value representing a date, specified in a format recognized by the Date.parse() method. (These formats are IETF-compliant RFC 2822 timestamps, and also strings in a version of ISO8601.)
+      - Support for ISO 8601 formats differs in that date-only strings (e.g. "1970-01-01") are treated as UTC, not local.
+    - Of these properties only the month and day information is used!
+    - If both properties (`startDate` and `endDate`) is not defined in the object the default (no limitation) will be used.
+    - If only the property `endDate` is defined, as `startDate` the default 1. January (0:00:01) of the current year will be used.
+    - If only the property `startDate` is defined, as `endDate` the default 31. December (23:59:59) of the current year will be used.
+    - If the month and day of the `startDate` is below the `endDate` a date will be valid if the date is between `startDate` and `endDate` of the current year.
+    - If the month and day of the `startDate` is behind the `endDate` a date will be valid if the date is between 1. Janury (0:00:01) and `endDate` **or** `startDate` and 31. december (23:59:59) of the current year.
+
+
+limit the days to Monday, Tuseday, Wednesday:
+```json
+{
+  "days": [1,2,3]
+}
+```
+
+or only limit the months to February and March:
+```json
+{
+  "months": [1,2]
+}
+```
+
+Full Example:
+```json
+{
+  "days" : [1,2,3,4,6,0],
+  "months" : [0,1,2,3,4,5,6,7,8,9,10,11],
+  "startDate": "2020-09-30",
+  "endDate": "2020-10-22",
+  "onlyOddDays" : false,
+  "onlyEvenDays": false
+}
+```
