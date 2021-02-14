@@ -29,6 +29,15 @@ Used to control a blind with many possibilities. This can be time-dependent and 
     - [rules execution in detail](#rules-execution-in-detail)
     - [rules example](#rules-example)
     - [time rules additional constraints](#time-rules-additional-constraints)
+  - [Advanced overwrite settings by incoming message](#Advanced-overwrite-settings-by-incoming-message)
+    - blind settings
+      - default values and rule settings
+      - default settings
+    - sun control settings
+      - window settings
+      - sun control data
+      - control about the minimum changes
+    - other settings
   - [Samples](#samples)
     - [Example 1](#example-1)
     - [Example 2](#example-2)
@@ -444,7 +453,7 @@ That means:
 
 All constraints are additive. Pleas careful to that, that means it is possible to setup a rule which never would be used.
 
-## Advanced overwrite settings by incomming message
+## Advanced overwrite settings by incoming message
 
 The most settings of the node could be set by a message with a specific topic. When the topic matches the value of the `msg.payload` will be used. :warning: This is only for advanced users, because there is no plausibility or valitation check of the values!
 
@@ -457,38 +466,36 @@ if the topic matches one og the values the `msg.payload` must be a valid float n
 - **open position** - `msg.topic` = `setBlindSettingsTop` - The value for maximum open degree of a blind.
 - **closed position** - `msg.topic` = `setBlindSettingsBottom` - The value for minimum close degree of a blind.
 
-#### default values and rule settings
-
-##### default settings
+### default values and rule settings
 
 ![blind-control-settings-3](https://user-images.githubusercontent.com/12692680/75864244-ff559b00-5e01-11ea-8d25-3c6d19953b42.png)
 
 - **default position** - `msg.topic` = `setBlindSettingsLevel` The value which will be used if no other value given by condition, time or sun applies.
 - **default topic** - `msg.topic` = `setSettingsTopic`  if defined, the default topic of any outgoing message will be set to this value, otherwise the topic of the ingoing message will be used
 
-##### sun control settings
+### sun control settings
 
 ![restrict-sunlight](https://user-images.githubusercontent.com/12692680/75867440-eac7d180-5e06-11ea-8bc6-92378701d2ca.png)
 
-###### window settings
+#### window settings
 
 - `msg.topic` = `setWindowSettingsTop`
 - `msg.topic` = `setWindowSettingsBottom`
 - `msg.topic` = `setWindowSettingsAzimuthStart`
 - `msg.topic` = `setWindowSettingsAzimuthEnd`
 
-###### sun control data
+#### sun control data
 
 - **sun control topic** `msg.topic` = `setSunDataTopic` - the topic wnich is used if blind position is set by sun control
 - `msg.topic` = `setSunDataFloorLength`
 - `msg.topic` = `setSunDataMinAltitude`
 
-###### control about the minimum changes
+#### control about the minimum changes
 
 - `msg.topic` = `setSunDataMinDelta`
 - `msg.topic` = `setSmoothTime`
 
-##### other settings
+### other settings
 
 - `msg.topic` = `setAutoTriggerTime`
 - `msg.topic` = `setStoreName`
