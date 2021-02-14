@@ -73,12 +73,16 @@ Depending on the use case, this node may be the more appropriate one or the node
 
 All values could be floating point values.
 
-#### rule settings
+#### default values and rule settings
+
+##### default settings
 
 ![blind-control-settings-3](https://user-images.githubusercontent.com/12692680/75864244-ff559b00-5e01-11ea-8d25-3c6d19953b42.png)
 
 - **default position** The value which will be used if no other value given by condition, time or sun applies.
 - **topic** if defined, the default topic of any outgoing message will be set to this value, otherwise the topic of the ingoing message will be used
+
+##### rule settings
 
 ![blind-control-settings-4](https://user-images.githubusercontent.com/12692680/68091970-9deae300-fe86-11e9-9a33-c69607fb8a38.png)
 
@@ -439,6 +443,42 @@ That means:
       - Example: This can be used To setup a period starting from 12th of November to 20th of February.
 
 All constraints are additive. Pleas careful to that, that means it is possible to setup a rule which never would be used.
+
+## Advanced overwrite settings by incomming message
+
+The most settings of the node could be set by a message with a specific topic. When the topic matches the value of the `msg.payload` will be used. :warning: This is only for advanced users, because there is no plausibility or valitation check of the values!
+
+### blind settings
+if the topic matches one og the values the `msg.payload` must be a valid float number. :warning: There is no plausibility or valitation check of the values.
+
+![blind-control-settings-2](https://user-images.githubusercontent.com/12692680/57134458-8d0dc780-6da6-11e9-80c3-2d8e130bd8fb.png)
+
+- **Increment** - `msg.topic` = `setBlindSettingsIncrement` defines the minimum degree the blind position can be controlled
+- **open position** - `msg.topic` = `setBlindSettingsTop` - The value for maximum open degree of a blind.
+- **closed position** - `msg.topic` = `setBlindSettingsBottom` - The value for minimum close degree of a blind.
+
+#### default values and rule settings
+
+##### default settings
+
+![blind-control-settings-3](https://user-images.githubusercontent.com/12692680/75864244-ff559b00-5e01-11ea-8d25-3c6d19953b42.png)
+
+- **default position** - `msg.topic` = `setBlindSettingsLevel` The value which will be used if no other value given by condition, time or sun applies.
+- **default topic** - `msg.topic` = `setSettingsTopic`  if defined, the default topic of any outgoing message will be set to this value, otherwise the topic of the ingoing message will be used
+
+##### suncontrol settings
+
+![restrict-sunlight](https://user-images.githubusercontent.com/12692680/75867440-eac7d180-5e06-11ea-8bc6-92378701d2ca.png)
+
+- **default position** - `msg.topic` = `setBlindSettingsLevel` The value which will be used if no other value given by condition, time or sun applies.
+- **default topic** - `msg.topic` = `setSettingsTopic`  if defined, the default topic of any outgoing message will be set to this value, otherwise the topic of the ingoing message will be used
+
+
+### window settings
+
+
+  - [Samples](#samples)
+
 
 ## Samples
 
