@@ -24,6 +24,9 @@ Used to control a flow time based with many possibilities. This can be used to s
     - [rules execution in detail](#rules-execution-in-detail)
     - [rules example](#rules-example)
     - [time rules additional constraints](#time-rules-additional-constraints)
+  * [Advanced overwrite settings by incomming message](#advanced-overwrite-settings-by-incomming-message)
+        * [default settings](#default-settings)
+        * [other settings](#other-settings)
   - [Samples](#samples)
   - [Other](#other)
 
@@ -248,7 +251,20 @@ That means:
       - the rule is only executed if the current month+day is greater than or equal the selected period start **or** less than the selected end month and day.
       - Example: This can be used To setup a period starting from 12th of November to 20th of February.
 
-All constraints are additive. Pleas careful to that, that means it is possible to setup a rule which never would be used.
+All constraints are additive. Please careful to that, that means it is possible to setup a rule which never would be used.
+
+## Advanced overwrite settings by incomming message
+
+Some settings of the node could be set by a message with a specific topic. When the topic matches the value of the `msg.payload` will be used. :warning: This is only for advanced users, because there is no plausibility or valitation check of the values!
+
+##### default settings
+
+- **default topic** - `msg.topic` = `setSettingsTopic`  if defined, the default topic of any outgoing message will be set to this value, otherwise the topic of the ingoing message will be used
+
+##### other settings
+
+- `msg.topic` = `setAutoTriggerTime`
+- `msg.topic` = `setStoreName`
 
 ## Samples
 
