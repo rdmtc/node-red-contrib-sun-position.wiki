@@ -29,15 +29,14 @@ Used to control a blind with many possibilities. This can be time-dependent and 
     - [rules execution in detail](#rules-execution-in-detail)
     - [rules example](#rules-example)
     - [time rules additional constraints](#time-rules-additional-constraints)
-  - [Advanced overwrite settings by incoming message](#Advanced-overwrite-settings-by-incoming-message)
-    - blind settings
-      - default values and rule settings
-      - default settings
-    - sun control settings
-      - window settings
-      - sun control data
-      - control about the minimum changes
-    - other settings
+  * [Advanced overwrite settings by incoming message](#advanced-overwrite-settings-by-incoming-message)
+    + [blind settings](#blind-settings-1)
+    + [default values and rule settings](#default-values-and-rule-settings-1)
+    + [sun control settings](#sun-control-settings)
+      - [window settings](#window-settings)
+      - [sun control data](#sun-control-data)
+      - [control about the minimum changes](#control-about-the-minimum-changes)
+    + [other settings](#other-settings)
   - [Samples](#samples)
     - [Example 1](#example-1)
     - [Example 2](#example-2)
