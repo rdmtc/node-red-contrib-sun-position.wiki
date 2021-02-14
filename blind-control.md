@@ -466,19 +466,32 @@ if the topic matches one og the values the `msg.payload` must be a valid float n
 - **default position** - `msg.topic` = `setBlindSettingsLevel` The value which will be used if no other value given by condition, time or sun applies.
 - **default topic** - `msg.topic` = `setSettingsTopic`  if defined, the default topic of any outgoing message will be set to this value, otherwise the topic of the ingoing message will be used
 
-##### suncontrol settings
+##### sun control settings
 
 ![restrict-sunlight](https://user-images.githubusercontent.com/12692680/75867440-eac7d180-5e06-11ea-8bc6-92378701d2ca.png)
 
-- **default position** - `msg.topic` = `setBlindSettingsLevel` The value which will be used if no other value given by condition, time or sun applies.
-- **default topic** - `msg.topic` = `setSettingsTopic`  if defined, the default topic of any outgoing message will be set to this value, otherwise the topic of the ingoing message will be used
+###### window settings
 
+- `msg.topic` = `setWindowSettingsTop`
+- `msg.topic` = `setWindowSettingsBottom`
+- `msg.topic` = `setWindowSettingsAzimuthStart`
+- `msg.topic` = `setWindowSettingsAzimuthEnd`
 
-### window settings
+###### sun control data
 
+- **sun control topic** `msg.topic` = `setSunDataTopic` - the topic wnich is used if blind position is set by sun control
+- `msg.topic` = `setSunDataFloorLength`
+- `msg.topic` = `setSunDataMinAltitude`
 
-  - [Samples](#samples)
+###### control about the minimum changes
 
+- `msg.topic` = `setSunDataMinDelta`
+- `msg.topic` = `setSmoothTime`
+
+##### other settings
+
+- `msg.topic` = `setAutoTriggerTime`
+- `msg.topic` = `setStoreName`
 
 ## Samples
 
