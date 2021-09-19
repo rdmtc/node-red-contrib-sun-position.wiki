@@ -56,7 +56,7 @@ Depending on the use case, this node may be the more appropriate one or the node
 
 - The output at the [node-red-contrib-blindcontroller](https://github.com/alisdairjsmyth/node-red-contrib-blindcontroller) node is different to that node.
   - The node is designed to determine the degree of opening, so the higher number is open and the lower number is closed.
-  - There is a `blindCtrl.levelInverse` output who will have the inverse value if needed.
+  - There is a `statusObject.levelInverse` output who will have the inverse value if needed.
   - The levels can be integer or floating point numbers. It is depending on the configuration of Open-level, closed-level and increment. This means the node can be configured to have 100=open, 0=closed with an increment of 1, but also 1=open, 0=closed with an increment of 0.01.
 - This node is very flexible where information comes to the blind controller. So these do not always have to be part of the msg object, but can also come from environment variables or contexts.
 - This node has the possibility for manual override with different importance. This can be used to differentiate between manual operation, fire alarm, window knob handle, etc. ...
@@ -64,16 +64,19 @@ Depending on the use case, this node may be the more appropriate one or the node
 
 ### Node settings
 
-#### general settings
+#### Name and Config settings
 
-![blind-control-settings-1](https://user-images.githubusercontent.com/12692680/57134454-8c753100-6da6-11e9-95e9-bdff86f1e3d4.png)
+![blind-control-settings-1](https://user-images.githubusercontent.com/12692680/133937175-0b26c043-6c18-43e6-9ea7-88a64f3e9e94.png)
 
 - **Position Configuration** connects to the central configuration node, which contains the current position, but also handles a lot of internal shared functions. Thus, this configuration is always needed, even if the sense does not always open up.
 - **name** the name of the node
+- **id** allows to setup an additional id of the node (ℹ️ for usage in SubFlow this can be set to an environement variable) 
 
-#### blind settings
+#### General settings
 
-![blind-control-settings-2](https://user-images.githubusercontent.com/12692680/57134458-8d0dc780-6da6-11e9-80c3-2d8e130bd8fb.png)
+![blind-control-settings-2](https://user-images.githubusercontent.com/12692680/133937339-1b185020-98b3-49f8-a3f8-9559e346844c.png)
+
+##### blind settings
 
 - **Increment** defines the minimum degree the blind position can be controlled
 - **open position** The value for maximum open degree of a blind.
@@ -81,18 +84,26 @@ Depending on the use case, this node may be the more appropriate one or the node
 
 All values could be floating point values.
 
-#### default values and rule settings
-
 ##### default settings
 
 ![blind-control-settings-3](https://user-images.githubusercontent.com/12692680/75864244-ff559b00-5e01-11ea-8d25-3c6d19953b42.png)
 
 - **default position** The value which will be used if no other value given by condition, time or sun applies.
-- **topic** if defined, the default topic of any outgoing message will be set to this value, otherwise the topic of the ingoing message will be used
+- **default slat** The slat value which will be used if no other value given by condition, time or sun applies.
+- **topic** The default topic of any outgoing message will be set to this value, if no other value given by condition, time or sun applies. If no topic is defined at all, the topic of the ingoing message will be used.
 
-##### rule settings
+##### overwrite settings
 
-![blind-control-settings-4](https://user-images.githubusercontent.com/12692680/68091970-9deae300-fe86-11e9-9a33-c69607fb8a38.png)
+![blind-control-settings-5](https://user-images.githubusercontent.com/12692680/57134465-8d0dc780-6da6-11e9-97a6-8f3b61ed2de9.png)
+
+- **expire** the duration in minutes a manual setting will remain is place. If not defined, there will be no default expiring of overrides.
+
+![blind-control-settings-6](https://user-images.githubusercontent.com/12692680/57134466-8da65e00-6da6-11e9-84d2-425ca0be5e3d.png)
+
+
+#### Time and Rule control
+
+![blind-control-settings-4](https://user-images.githubusercontent.com/12692680/133937464-16de859b-567d-406a-a4d0-a01f873a3f44.png)
 
 - If a rule with a absolute blind position applies, the blind position defined by the rule will be used.
   - sun control will then not be active
@@ -106,15 +117,9 @@ All values could be floating point values.
 - For some time definitions an Offset could be added (or be reduced with a negative value)
 - If for the blind position a value from a message object and the value can not be determined the defined default blind position will be used.
 
-#### overwrite settings
-
-![blind-control-settings-5](https://user-images.githubusercontent.com/12692680/57134465-8d0dc780-6da6-11e9-97a6-8f3b61ed2de9.png)
-
-- **expire** the duration in minutes a manual setting will remain is place. If not defined, there will be no default expiring of overrides.
-
-![blind-control-settings-6](https://user-images.githubusercontent.com/12692680/57134466-8da65e00-6da6-11e9-84d2-425ca0be5e3d.png)
-
 #### sun settings
+
+![blind-control-settings-7](https://user-images.githubusercontent.com/12692680/133937488-7e6f92b2-3bf2-4e88-8d3f-96cef9aeae4b.png)
 
 Sun control is only active if no override and no rule with an absolute blind position applies!
 
@@ -129,7 +134,7 @@ The sun control (maximize or restrict sunlight) is only active, if no other rule
 
 ##### maximize sunlight (Winter)
 
-![maximize-sunlight](https://user-images.githubusercontent.com/12692680/75866700-bbfd2b80-5e05-11ea-902e-37b125b08121.png)
+![maximize-sunlight](https://user-images.githubusercontent.com/12692680/133937523-d1cf193d-1757-4d86-a4c0-cbb317dd1069.png)
 
 In this mode if no override and no rule with an absolute blind position matches:
 
@@ -140,7 +145,7 @@ In this mode if no override and no rule with an absolute blind position matches:
 
 ##### restrict sunlight (Summer)
 
-![restrict-sunlight](https://user-images.githubusercontent.com/12692680/75867440-eac7d180-5e06-11ea-8bc6-92378701d2ca.png)
+![restrict-sunlight](https://user-images.githubusercontent.com/12692680/133937540-56b1d0c1-e7af-4233-8463-44cb259f9547.png)
 
 In this mode if no override and no rule with an absolute blind position matches, the node calculates the appropriate blind position to restrict the amount of direct sunlight entering the room.
 
@@ -168,7 +173,7 @@ under the simplest assumption starting from the bearing representing the perpend
 - **top** Measurement from the floor to top of the window covered by the blind.
 - **bottom** Measurement from the floor to bottom of the window covered by the blind.
 - **length on the floor** (optional) the extent to which direct sunlight is to be allowed into the room through the window, defined as a length on the floor.
-- **min altitude threshold** (optional) minimum altitude (in degree) of the sun for determination of blind position.
+- **min altitude threshold** This option is no longer available, please setup this as an oversteer.
 - **min position** minimum blind position if the sun is in the window. The blind will not close more than this minimum value, even if the calculated value results in a lower position.
 - **max position** maximum blind position if the sun is in the window. The blind will not open more than this maximum value, even if the calculated value results in a higher position.
 
@@ -187,9 +192,11 @@ under the simplest assumption starting from the bearing representing the perpend
 
 - **oversteer topic** if defined, the topic of the outgoing message which will be used if level is set by sun-control. If this topic is not defined (empty) the default topic will be used.
 
-#### special settings
+#### Output and special settings
 
-- **output** here is configurable if the node has one single (default) or two outputs. See [Node Output](#node-output) for further details.
+![image](https://user-images.githubusercontent.com/12692680/133937585-9245a6c4-5b72-42bf-9ca4-9e8bce9e06c5.png)
+
+- **output** here can be the message send to the first output be configured. See [Node Output](#node-output) for further details.
 - **auto trigger** Typically the calculation will be triggered by an incoming message or by an expiring timeout from an override. Additionally the node can be configured to have an auto trigger time.
   - If such a time is configured the node will be trigger a new calculation automatically at the next possible time, taking the following times into account:
     - every 5 minutes if *restrict sunlight* is active and the sun is in the window
@@ -238,7 +245,7 @@ Useful to know:
 
 ### Node Output
 
-In the enhanced option are configurable if the node has one single (default) or two outputs.
+The Node has always two outputs.
 
 An output can be triggered by an incoming message, by an expiring timeout from an override or by auto trigger. If the trigger is a incoming message, the incoming message will be forwarded to the first output if the blind position has changed.
 
@@ -247,12 +254,31 @@ The incoming message is changed as following:
 - `msg.topic` if a topic is defined this topic will be used, otherwise no change of the topic from the incoming message
 - `msg.payload` the payload will be set to the new blind level (numeric value)
 
-If the output is set to single, an object property `msg.blindCtrl` will be attached to the message and forwarded to the first output.
-If the node is configured with two outputs this object is set as the `msg.payload` property of the message that is send to the second output. The difference is also, that the second output will give this object every time a recalculation will is triggered, where the first output only send a message on blind position change.
+The first output will only send a message if the blind level, the slat or the topic has changed.
 
-- `blindCtrl` a object will be added add as `msg.blindCtrl` property on single output mode or send as `msg.payload` on slit output mode with the following properties:
-  - `blindCtrl.reason` - __object__ - for the reason of the current blind position
-    - `blindCtrl.reason.code` - __number__ - representing the reason for the blind position. The possible codes are
+The second output will every time output a message, where the `msg.payload` property of the message object it set to the `status object`. The difference is also, that the second output will give this object every time a recalculation will is triggered, where the first output only send a message on blind position change.
+
+The configurable Output properties for the first output. Special configurations are the following:
+- `blind level` - the result level given as a number as defined.
+- `blind level inverse` - the result level given as a number as defined, but as inverse. Example if Blind leel ia 0-100 and 100 is open, the inverse will be 0 open;
+- `blind slat` - the value of the resulting slat position as defined
+- `topic` - the resulting topic as defined, the string of the topic could have the same placeholders as `string with placeholder`.
+- `string with placeholder` a string, which could have the following placeholders:
+  - %name% - name of the node
+  - %id% - ID of the node
+  - %level% - level
+  - %levelInverse% - level, but inverse
+  - %slat% slat position
+  - %code% - `statusObject.reason.code`,
+  - %state% - `statusObject.reason.state`,
+  - %description% - `statusObject.reason.description`,
+  - %rule% - ID of the active rule (if rule was active)
+  - %mode% - current mode
+  - %topic% - `msg.topic` of the incoming (trigger) message (if available)
+  - %payload% - `msg.payload` of the incoming (trigger) message (if available)
+- `status object` a object send as `msg.payload` on second output with the following properties:
+  - `statusObject.reason` - __object__ - for the reason of the current blind position
+    - `statusObject.reason.code` - __number__ - representing the reason for the blind position. The possible codes are
       - **NaN** - start delay is setup and node is in this time
       - **-1** - the rules was not evaluated, maybe override is active
       - **1**  - defined default blind position, because no other rule/condition/behavior
@@ -271,48 +297,50 @@ If the node is configured with two outputs this object is set as the `msg.payloa
       - **14** - change is below defined minimum delta
       - **15** - blind position is below defined minimum blind position by rule
       - **16** - blind position is above defined maximum blind position by rule
-    - `blindCtrl.reason.state` - __string__ - short text representing the reason for the blind position (same as node status text)
-    - `blindCtrl.reason.description` - __string__ - describe the reason for the blind position
-  - `blindCtrl.level` - __number__ - the new blind level - equal to `msg.payload` of the first output message.
-  - `blindCtrl.levelInverse` - __number__ - if `blindCtrl.blind.overwrite.active` is true, the value of `blindCtrl.levelInverse` will be equal to the value of `blindCtrl.level`, otherwise it will be the inverse to `blindCtrl.level`. This means if `blindCtrl.level` indicates how much the blind is open, then `blindCtrl.levelInverse` indicates how much the blind is closed. So if `blindCtrl.level` is equal to **min position**, `blindCtrl.levelInverse` will be **max position**.
-  - `blindCtrl.blind` - __object__ - containing all blind settings, only the most interesting ones are explained here
-    - `blindCtrl.blind.overwrite` - __object__
-      - `blindCtrl.blind.overwrite.active` - __boolean__ - is `true` when overwrite is active, otherwise `false`
-      - `blindCtrl.blind.overwrite.importance` - __number__ - the importance of the override
-      - `blindCtrl.blind.overwrite.expires` - __boolean__ - is `true` when overwrite expires [exists only if overwrite active]
-      - `blindCtrl.blind.overwrite.expireTs` - __number__ - a timestamp (UNIX) when overwrite expiring [exists only if overwrite expires]
-      - `blindCtrl.blind.overwrite.expireDate` - __string__ - a timestamp (String) when overwrite expiring [exists only if overwrite expires]
-  - `blindCtrl.rule` - __object__ - exists only if no override is active
-    - `blindCtrl.rule.active` - __boolean__ - `true` if a rule applies
-    - `blindCtrl.rule.id` - __number__ - id of the rule who applies (is `-1` if no rule has applied)
-    - `blindCtrl.rule.level` - __number__ - the blind level defined by the rule if level type is __absolute__, otherwise the defined default blind position [exists only if a rule applies]
-    - `blindCtrl.rule.conditional` - __boolean__ - `true` if the rule has a condition [exists only if a rule applies]
-    - `blindCtrl.rule.timeLimited` - __boolean__ - `true` if the rule has a time [exists only if a rule applies]
-    - `blindCtrl.rule.conditon` - __object__ with additional data about the condition [exists only if `blindCtrl.rule.conditional` is true] - good for debugging purpose
-    - `blindCtrl.rule.time` - __object__ with additional data about the time [exists only if `blindCtrl.rule.timeLimited` is true] - good for debugging purpose
-    - `blindCtrl.rule.hasMinimum` - __boolean__ - is __true__ if to the level of the rule an additional __minimum__ rule will be active, otherwise __false__
-    - `blindCtrl.rule.levelMinimum` - __number__ - exists only if `blindCtrl.rule.hasMinimum` is __true__ and then contains then the blind level defined by the rule
-    - `blindCtrl.rule.hasMaximum` - __boolean__ - is __true__ if  to the level of the rule an additional __maximum__ rule will be active, otherwise __false__
-    - `blindCtrl.rule.levelMinimum` - __number__ - exists only if `blindCtrl.rule.hasMaximum` is __true__ and then contains then the blind level defined by the rule
-  - `blindCtrl.sunPosition` - __object__ - calculated sub-position data - exists only if sun position is calculated
-    - `blindCtrl.sunPosition.InWindow` - `true` if sun is in window, otherwise `false`
-    - `blindCtrl.sunPosition.oversteer` - __object__ - containing the active oversteer data
-  - `blindCtrl.autoTrigger` - __object__ - with additional data about the autoTrigger [exists only if auto trigger is enabled in the settings]
-    - `blindCtrl.autoTrigger.deaultTime` - __number__ - in milliseconds the auto trigger time of the settings
-    - `blindCtrl.autoTrigger.time` - __number__ - in milliseconds the next auto trigger time (could be less than the dined time in the settings)
-    - `blindCtrl.autoTrigger.type` - __number__ - the type of the next auto trigger
-      - **0**  - equal to defined `blindCtrl.autoTrigger.deaultTime`
-      - **1**  - by current rule end or `blindCtrl.autoTrigger.deaultTime`
-      - **2**  - by next rule or `blindCtrl.autoTrigger.deaultTime`
+    - `statusObject.reason.state` - __string__ - short text representing the reason for the blind position (same as node status text)
+    - `statusObject.reason.description` - __string__ - describe the reason for the blind position
+  - `statusObject.level` - __number__ - the new blind level - equal to `msg.payload` of the first output message.
+  - `statusObject.levelInverse` - __number__ - if `statusObject.blind.overwrite.active` is true, the value of `statusObject.levelInverse` will be equal to the value of `statusObject.level`, otherwise it will be the inverse to `statusObject.level`. This means if `statusObject.level` indicates how much the blind is open, then `statusObject.levelInverse` indicates how much the blind is closed. So if `statusObject.level` is equal to **min position**, `statusObject.levelInverse` will be **max position**.
+  - `statusObject.blind` - __object__ - containing all blind settings, only the most interesting ones are explained here
+    - `statusObject.blind.overwrite` - __object__
+      - `statusObject.blind.overwrite.active` - __boolean__ - is `true` when overwrite is active, otherwise `false`
+      - `statusObject.blind.overwrite.importance` - __number__ - the importance of the override
+      - `statusObject.blind.overwrite.expires` - __boolean__ - is `true` when overwrite expires [exists only if overwrite active]
+      - `statusObject.blind.overwrite.expireTs` - __number__ - a timestamp (UNIX) when overwrite expiring [exists only if overwrite expires]
+      - `statusObject.blind.overwrite.expireDate` - __string__ - a timestamp (String) when overwrite expiring [exists only if overwrite expires]
+  - `statusObject.rule` - __object__ - exists only if no override is active
+    - `statusObject.rule.active` - __boolean__ - `true` if a rule applies
+    - `statusObject.rule.id` - __number__ - id of the rule who applies (is `-1` if no rule has applied)
+    - `statusObject.rule.level` - __number__ - the blind level defined by the rule if level type is __absolute__, otherwise the defined default blind position [exists only if a rule applies]
+    - `statusObject.rule.conditional` - __boolean__ - `true` if the rule has a condition [exists only if a rule applies]
+    - `statusObject.rule.timeLimited` - __boolean__ - `true` if the rule has a time [exists only if a rule applies]
+    - `statusObject.rule.conditon` - __object__ with additional data about the condition [exists only if `statusObject.rule.conditional` is true] - good for debugging purpose
+    - `statusObject.rule.time` - __object__ with additional data about the time [exists only if `statusObject.rule.timeLimited` is true] - good for debugging purpose
+    - `statusObject.rule.hasMinimum` - __boolean__ - is __true__ if to the level of the rule an additional __minimum__ rule will be active, otherwise __false__
+    - `statusObject.rule.levelMinimum` - __number__ - exists only if `statusObject.rule.hasMinimum` is __true__ and then contains then the blind level defined by the rule
+    - `statusObject.rule.hasMaximum` - __boolean__ - is __true__ if  to the level of the rule an additional __maximum__ rule will be active, otherwise __false__
+    - `statusObject.rule.levelMinimum` - __number__ - exists only if `statusObject.rule.hasMaximum` is __true__ and then contains then the blind level defined by the rule
+  - `statusObject.sunPosition` - __object__ - calculated sub-position data - exists only if sun position is calculated
+    - `statusObject.sunPosition.InWindow` - `true` if sun is in window, otherwise `false`
+    - `statusObject.sunPosition.oversteer` - __object__ - containing the active oversteer data
+  - `statusObject.autoTrigger` - __object__ - with additional data about the autoTrigger [exists only if auto trigger is enabled in the settings]
+    - `statusObject.autoTrigger.deaultTime` - __number__ - in milliseconds the auto trigger time of the settings
+    - `statusObject.autoTrigger.time` - __number__ - in milliseconds the next auto trigger time (could be less than the dined time in the settings)
+    - `statusObject.autoTrigger.type` - __number__ - the type of the next auto trigger
+      - **0**  - equal to defined `statusObject.autoTrigger.deaultTime`
+      - **1**  - by current rule end or `statusObject.autoTrigger.deaultTime`
+      - **2**  - by next rule or `statusObject.autoTrigger.deaultTime`
       - **3**  - sun not on horizon (maybe it is night?)
       - **4**  - sun not visible
       - **5**  - sun before in window (auto trigger time will be at maximum every 10 minutes)
       - **6**  - sun in window and smooth time is set (auto trigger time will be maximum the defined smooth time)
       - **7**  - sun in window and no smooth time defined (auto trigger time will be at maximum every 5 minutes)
+- `random number (continously new)` - allows to define a random number between 0 and the given number, the number will be recalculated every time/output
+- `random number (once per day)` - allows to define a random number between 0 and the given number, the number will be recalculated only once per day
 
 ### Node Status
 
-The node status representing the value of the `blindCtrl.reason.state` of the output.
+The node status representing the value of the `statusObject.reason.state` of the output.
 The color of the output is as following:
 
 - red - any error or a start delay is set and node is currently in this time
@@ -508,7 +536,7 @@ The Examples can be imported in Node Red over the Import Menu:
 
 Example for a time-control to open blind on civilDawn, but not before 6 o'clock and close blind on civilDusk, but not later than 23:00 o clock:
 
-![blind-control-example-1](https://user-images.githubusercontent.com/12692680/67167183-f99d7280-f396-11e9-867e-737e4c23e2db.png)
+![blind-control-example-1](https://user-images.githubusercontent.com/12692680/133937118-de12cdcf-1754-43bf-a972-f3d6463b4ed5.png)
 
 ### Example 2
 
