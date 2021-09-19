@@ -44,7 +44,7 @@ This documents described the default functions, which are used over multiple nod
         - [$clipStrLength(param1, [param2])](#clipstrlengthparam1-param2)
       - [date helper functions](#date-helper-functions)
         - [$getNthWeekdayOfMonth(param1, [param2], [param3], [param4])](#getnthweekdayofmonthparam1-param2-param3-param4)
-        - [$getLastDayOfMonth(param1,[param2, [param3])](#getlastdayofmonthparam1param2-param3)
+        - [$getLastDayOfMonth(param1,[param2], [param3])](#getlastdayofmonthparam1-param2-param3)
         - [$getWeekOfYear(param1)](#getweekofyearparam1)
         - [$getDayOfYear(param1)](#getdayofyearparam1)
         - [$getStdTimezoneOffset(param1)](#getstdtimezoneoffsetparam1)
@@ -55,6 +55,7 @@ This documents described the default functions, which are used over multiple nod
         - [$parseDateFromFormat(param1, param2, [param3])](#parsedatefromformatparam1-param2-param3)
         - [$parseTimeString(param1, [param2], [param3], [param4])](#parseTimeStringparam1-param2-param3-param4)
         - [$isoStringToDate(param1)](#isoStringToDateparam1)
+        - [$parseDateTimeObject(param1, [param2], [param3], [param4])](#parseDateTimeObjectparam1-param2-param3-param4)
       - [sun functions](#sun-functions)
         - [$getSunTimeByName(param1, [param2], [param3], [param4], [param5], [param6], [param7], [param8], [param9], [param10], [param11], [param12], [param13])](#getsuntimebynameparam1-param2-param3-param4-param5-param6-param7-param8-param9-param10-param11-param12-param13)
         - [$getSunTimePrevNext([param1])](#getsuntimeprevnextparam1)
@@ -562,7 +563,7 @@ Examples:
 - $getNthWeekdayOfMonth(2020, 0, 0, 0) - returns the date of the first Sunday in January
 - $getNthWeekdayOfMonth(2020, 0, 3, 2) - returns the date of the Wednesday of the second week in January
 
-##### $getLastDayOfMonth(param1,[param2, [param3])
+##### $getLastDayOfMonth(param1, [param2], [param3])
 
 - clip a text to a maximum length (adds ... if clipped)
 
@@ -726,6 +727,19 @@ e.g. 2014/12/29 is Monday in week  1 of 2015
   - `param1` *string, date string to parse
 - Returns
   - *Date* - the javascript DATE representation
+
+
+##### $parseDateTimeObject(param1, [param2], [param3], [param4])
+
+- parses a string which contains a date or only a time to a Date object
+
+- Parameter
+  - `param1` *string, number* number or text which contains a date or a time
+  - `param2` *boolean* - (optional) if true, Dates with moth first should be preferd, otherwise month last (european)
+  - `param3` *boolean* - (optional) indicates if the formatted date should be in utc or not
+  - `param4` *number* - (optional) define a time zone offset if required
+- Returns
+  - *Date* - the parsed date object, throws an error if can not parsed
 
 #### sun functions
 
