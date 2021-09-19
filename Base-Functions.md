@@ -53,8 +53,10 @@ This documents described the default functions, which are used over multiple nod
       - [date parse and format functions](#date-parse-and-format-functions)
         - [$getFormattedDateOut(param1, [param2], [param3], [param4])](#getformatteddateoutparam1-param2-param3-param4)
         - [$parseDateFromFormat(param1, param2, [param3])](#parsedatefromformatparam1-param2-param3)
+        - [$parseTimeString(param1, [param2], [param3], [param4])](#parseTimeStringparam1-param2-param3-param4)
+        - [$isoStringToDate(param1)](#isoStringToDateparam1)
       - [sun functions](#sun-functions)
-        - [$getSunTimeByName(param1, [param2], [param3], [param4])](#getsuntimebynameparam1-param2-param3-param4)
+        - [$getSunTimeByName(param1, [param2], [param3], [param4], [param5], [param6], [param7], [param8], [param9], [param10], [param11], [param12], [param13])](#getsuntimebynameparam1-param2-param3-param4-param5-param6-param7-param8-param9-param10-param11-param12-param13)
         - [$getSunTimePrevNext([param1])](#getsuntimeprevnextparam1)
         - [$getSunCalc([param1], [param2], [param3])](#getsuncalcparam1-param2-param3)
         - [$getSunTimeByElevation([param1], [param2], [param3])](#getsuntimebyelevationparam1-param2-param3)
@@ -701,6 +703,29 @@ e.g. 2014/12/29 is Monday in week  1 of 2015
   - `param3` *boolean* - (optional) indicates if the formatted date should be in utc or not
 - Returns
   - *boolean* - *true* if the given Date has DST
+
+
+##### $parseTimeString(param1, [param2], [param3], [param4])
+
+- parses a string which contains only a time to a Date object of today
+
+- Parameter
+  - `param1` *string, text representation of a time
+  - `param2` *Date* - (optional) bade Date object for parsing the time, now will be used if not defined
+  - `param3` *boolean* - (optional) indicates if the formatted date should be in utc or not
+  - `param3` *number* - (optional) define a time zone offset if required
+- Returns
+  - *boolean* - *true* if the given Date has DST
+
+
+##### $isoStringToDate(param1)
+
+- parse an ISO date string (i.e. "2019-01-18T00:00:00.000Z", "2019-01-17T17:00:00.000-07:00", or "2019-01--8T07:00:00.000+07:00", which are the same time) and return a JavaScript Date object with the value represented by the string.
+
+- Parameter
+  - `param1` *string, date string to parse
+- Returns
+  - *Date* - the javascript DATE representation
 
 #### sun functions
 
