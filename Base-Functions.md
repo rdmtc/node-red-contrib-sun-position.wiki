@@ -704,7 +704,7 @@ e.g. 2014/12/29 is Monday in week  1 of 2015
 
 #### sun functions
 
-##### $getSunTimeByName(param1, [param2], [param3], [param4])
+##### $getSunTimeByName(param1, [param2], [param3], [param4], [param5], [param6], [param7], [param8], [param9], [param10], [param11], [param12], [param13])
 
 - gets sun time by Name
 
@@ -713,8 +713,22 @@ e.g. 2014/12/29 is Monday in week  1 of 2015
   - `param2` *number* - (optional) the offset (positive or negative) which should be added to the date. If no multiplier is given, the offset must be in milliseconds.
   - `param3` *number* - (optional) additional multiplier for the offset. Should be a positive Number. Special value -1 if offset is in month and -2 if offset is in years
   - `param4` *number, string, Date* - (optional) date to get the sun time (default now)
+  - `param5` *number* - (optional) latitude if a specific position should be given (default settings from configuration node)
+  - `param6` *number* - (optional) longitude if a specific position should be given (default settings from configuration node)
+  - `param7` *boolean* - (optional) if true, the next time will be calculated, otherwhise the time of the current day
+  - `param8` *array* - (optional) array of valid day-number (0=Sunday to 6=saturday), like [0,1,2]
+  - `param9` *array* - (optional) array of valid month-number (0=January to 11=december), like [0,1,2]
+  - `param10` *boolean* - (optional) if true, only odd days will be calculated
+  - `param11` *boolean* - (optional) if true, only even days will be calculated
+  - `param12` *boolean* - (optional) if true, only odd weeks will be calculated
+  - `param13` *boolean* - (optional) if true, only even weeks days will be calculated
 - Returns
   - *object* - sun time object
+
+Hint:
+- If the latitude  parameter is given, alsso the longitude parameters has to be given!!
+- odd days = *true* and only even days = *true* makes no sense and will be ignored
+- odd weeks = *true* and only even weeks = *true* makes no sense and will be ignored
 
 ##### $getSunTimePrevNext([param1])
 
