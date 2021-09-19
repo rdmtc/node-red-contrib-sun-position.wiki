@@ -354,20 +354,20 @@ The shape indicates whether the blind is fully closed or not.
 ## rules
 
 The rules are not easy to understand.
-![rule-edit-0](https://user-images.githubusercontent.com/12692680/75113132-1f8b9a00-564b-11ea-9a04-9bc340763a08.png)
+![rule-edit-0](https://user-images.githubusercontent.com/12692680/133938412-8a696824-04a6-444f-8880-0055c5615d56.png)
 
 There are basically 4 generic types of rules:
 
 - no time and no condition rule
-![rule-type-1](https://user-images.githubusercontent.com/12692680/68092012-ff12b680-fe86-11e9-9c91-b4bf0f4bd82d.png)
+![rule-type-1](https://user-images.githubusercontent.com/12692680/133938465-ec25efc9-4db7-414a-9c0e-726bd807c475.png)
   - a rule with no time and no condition will be always active if checked.
   - such rules are evaluated in the order of time __until__ and time __from__ rules
 - a rule with a condition - conditional rule
-![rule-type-2](https://user-images.githubusercontent.com/12692680/68092057-7fd1b280-fe87-11e9-97b6-4cacbaa7312a.png)
+![rule-type-2](https://user-images.githubusercontent.com/12692680/133938470-e70d6060-7612-4c9f-9943-ea9a84ca34df.png)
   - a rule with a condition will only be active if the condition matches, otherwise the rule will be ignored
   - rules with only a condition are evaluated in the order of time __until__ and time __from__ rules
 - a rule with a given time - time rule
-![rule-type-3](https://user-images.githubusercontent.com/12692680/75113146-68435300-564b-11ea-8531-6623311851b8.png)
+![rule-type-3](https://user-images.githubusercontent.com/12692680/133938496-08cdd1ee-8011-45c6-8cbf-f9b4753d8c97.png)
   - time rules differ again in 2 ways
     - __until__ time rules
       - rules will be active from Midnight __until__ the given time
@@ -377,7 +377,7 @@ There are basically 4 generic types of rules:
       - the last matching __from__ rule with a time earlier than the current time will be considered
       - __from__ rules only considered if no __until__ rule was selected
 - a rule with a condition and a given time
-![rule-type-4](https://user-images.githubusercontent.com/12692680/75113183-bc4e3780-564b-11ea-83d8-495e188e4b81.png)
+![rule-type-4](https://user-images.githubusercontent.com/12692680/133938525-d8e2236d-89b8-4bbc-9f1d-b2bb4414167f.png)
   - these type of rules are a combination. The rules will only be considered if the condition matches and then it act as a normal time rule. Otherwise it will be ignored.
 
 the blind level of a rule could have 5 options:
