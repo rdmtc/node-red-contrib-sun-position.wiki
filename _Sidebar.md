@@ -4,7 +4,7 @@
 
 [base functions](Base-Functions)
 
-[position-config](configuration node)
+[configuration node](position-config)
 
 Implemented Nodes
   - [sun-position](sun-position)
