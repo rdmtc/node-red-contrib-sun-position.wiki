@@ -11,7 +11,7 @@ The node calculates the current sun position on any input message.
 
 ![moon-position-settings](https://user-images.githubusercontent.com/12692680/57134923-f6daa100-6da7-11e9-9e1d-a49ecfc4bbcc.png)
 
-- **Position** connects to the central configuration node, which contains the current position, but also handles internal shared functions
+- **Position** connects to the central [configuration node](position-config), which contains the current position, but also handles internal shared functions
 - **Topic** defines the topic of the first output
 - **position container** here you can define multiple lower and upper limits for azimuth. If the calculated value of the azimuth is inside the defined limit the input message will send to the associated output.
 - **Name** name of the Node
