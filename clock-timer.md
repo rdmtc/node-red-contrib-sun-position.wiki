@@ -40,7 +40,7 @@ The node was created out of the desire to be able to use the [blind-control node
 
 ![clock-timer-settings-1](https://user-images.githubusercontent.com/12692680/57134454-8c753100-6da6-11e9-95e9-bdff86f1e3d4.png)
 
-- **Position Configuration** connects to the central configuration node, which contains the current position, but also handles a lot of internal shared functions. Thus, this configuration is always needed, even if the sense does not always open up.
+- **Position Configuration** connects to the central [configuration node](position-config), which contains the current position, but also handles a lot of internal shared functions. Thus, this configuration is always needed, even if the sense does not always open up.
 - **name** the name of the node
 
 #### rule settings
