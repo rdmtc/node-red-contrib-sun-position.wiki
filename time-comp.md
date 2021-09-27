@@ -13,7 +13,7 @@ A simple node that routes messages depending on the time. If the current time fa
 
 ![time-comp-settings](https://user-images.githubusercontent.com/12692680/57134515-b4fd2b00-6da6-11e9-9d04-0cafb0721ba8.png)
 
-- **Position** connects to the central configuration node, which contains the current position, but also handles internal shared functions
+- **Position** connects to the central [configuration node](position-config), which contains the current position, but also handles internal shared functions
 - **Input** defines the input parameter for the time stamp
   - **parse format** defines the format for the input parameter, more information see [input parse formats](Base-Functions#input-parse-formats).
   - **Offset** allows to define a positive or negative offset to the given **Input Time**.
