@@ -20,7 +20,7 @@ The node calculates the current sun position on any input message.
 
 The Input is for triggering the calculation.
 
-It is possible that the incoming message have properties `msg.latitude` and `msg.longitude` (or `msg.lat` and `msg.lon`) defined to override settings in configuration node. The configuration Node still needs to be configured properly.
+It is possible that the incoming message have properties `msg.latitude` and `msg.longitude` (or `msg.lat` and `msg.lon`) defined to override settings in [configuration node](position-config). The [configuration node](position-config) still needs to be configured properly.
 
 #### moon-position - Node Output
 
