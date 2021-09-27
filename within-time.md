@@ -11,7 +11,7 @@ A simple node that routes messages depending on the time. If the current time fa
 
 ![within-time-settings](https://user-images.githubusercontent.com/12692680/94604828-81bf1400-0298-11eb-97ff-5633df56aa82.png)
 
-- **configuration** connects to the central configuration node, which contains the current position, but also handles internal shared functions
+- **configuration** connects to the central [configuration node](position-config), which contains the current position, but also handles internal shared functions
 - **Start time** defines the start time of the time range with with different [configuration possibilities](Base-Functions#times-definitions)
   - **Start Offset** allows to define a positive or negative offset in *seconds*, *minutes* or *hours* to the given **Start Time**. This will be useful for sun based times.
 - **End time** defines the end time of the time range with with different [configuration possibilities](Base-Functions#times-definitions)
