@@ -13,7 +13,7 @@ A simple node that routes messages depending on the time. If the current time fa
 
 ![time-span-settings](https://user-images.githubusercontent.com/12692680/57134523-b595c180-6da6-11e9-8146-ce1d7a59792a.png)
 
-- **Position** connects to the central configuration node, which contains the current position, but also handles internal shared functions
+- **Position** connects to the central [configuration node](position-config), which contains the current position, but also handles internal shared functions
 - **Input 1** defines the first input parameter for the time span calculation
   - **parse format** defines the format for the first input parameter, more information see [input parse formats](Base-Functions#input-parse-formats).
   - **Offset** allows to define a positive or negative offset to the given **Input 1 Time**.
