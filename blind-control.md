@@ -68,7 +68,7 @@ Depending on the use case, this node may be the more appropriate one or the node
 
 ![blind-control-settings-1](https://user-images.githubusercontent.com/12692680/133937175-0b26c043-6c18-43e6-9ea7-88a64f3e9e94.png)
 
-- **Position Configuration** connects to the central configuration node, which contains the current position, but also handles a lot of internal shared functions. Thus, this configuration is always needed, even if the sense does not always open up.
+- **Position Configuration** connects to the central [configuration node](position-config), which contains the current position, but also handles a lot of internal shared functions. Thus, this configuration is always needed, even if the sense does not always open up.
 - **name** the name of the node
 - **id** allows to setup an additional id of the node (ℹ️ for usage in SubFlow this can be set to an environement variable) 
 
