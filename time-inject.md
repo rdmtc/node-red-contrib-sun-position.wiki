@@ -11,7 +11,7 @@ Injects a message into a flow either manually or at timestamps which can also de
 
 ![time-inject-settings](https://user-images.githubusercontent.com/12692680/57134518-b4fd2b00-6da6-11e9-891a-d62b271b1de3.png)
 
-- **Position** connects to the central configuration node, which contains the current position, but also handles internal shared functions
+- **Position** connects to the central [configuration node](position-config), which contains the current position, but also handles internal shared functions
 - **Payload** defines the payload of the message object send to the output
   - Compared to the standard inject node, this node has more options for the payload see [Possible Node Output Formats](Base-Functions#possible-node-output-formats) for these options.
 - **Topic** defines the topic of the send message
