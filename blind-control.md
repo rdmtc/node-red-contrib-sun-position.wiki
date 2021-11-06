@@ -220,6 +220,9 @@ The Input is for triggering the calculation and for setting overwrites of the bl
   - Except `-1` the position must be a valid blind Position as defined in the node settings or otherwise it will throw an error.
   - The **position** of the special value of `-1` will set the node in override mode without sending any message out until override **position** is changed, override is **expired** or **reset**.
     - Example: This could be useful if a blind is controlled by an external button, where not known the blind position after button press. In this case the Button-event can used to trigger the override-mode of the node without knowing the real **position** of the blind.
+  - if the message has additional property `msg.slat` the slat position will be set to this value otherwise the default slat position will be used.
+    - from version 2.0.1 alternatively the property can be `msg.blindSlat` or if the topic contains __slatOverwrite__ the value of the property `msg.payload` will be used as slat position
+    - It is not possible to just overwrite the slat position. From version 2.0.1, you can set up a rule that enables this.
 - **importance** (optional) Enables to handles overrides of different importance's. Default value will be `0`.
   - A message property `msg.importance`, `msg.payload.importance`, `msg.privilege` or `msg.payload.privilege` with a valid numeric value (due to backward compatibility also `msg.priority`, `msg.payload.priority`, `msg.prio` and `msg.payload.prio` is possible)
   - or when the `msg.topic` contains `importa`, `significan`, `privilege` or `alarm` and the value of `msg.payload` is a valid numeric value (due to backward compatibility also `prio` in the topic is possible)
