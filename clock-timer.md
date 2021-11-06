@@ -87,8 +87,9 @@ The Input is for triggering the calculation and for setting overwrites of the bl
 
 - **reset** an incoming message with `msg.reset` or `msg.resetOverwrite` is `true` or where the `msg.topic` contains `resetOverwrite` and the value of `msg.payload` = `true` will reset any existing overrides.
   - **importance** (optional) when a importance is given the existing override will only reset if the importance of the message is __equal or higher__ then the importance of the existing override. For a reset, the same applies to the importance as for the overrise (see below).
-- **override** an incoming message with a topic including `manual` or `overwrite` will override any of rule based or default payload.
+- **override** an incoming message with a topic including `manual`, `overwrite` or `Overwrite` will override any of rule based or default payload.
   - If an override is already active a new message changes the payload if the **importance** of the existing override allows this.
+  - As alternative the payload with an object containing a `msg.payload.value` property and at least one of the optional properties: `msg.payload.expire`, `msg.payload.importance`, `msg.payload.resetOnSameAsLastValue`, `msg.payload.ignoreSameValue` or `msg.payload.overwrite` can also overwrite any of rule based or default payload with the value given in `msg.payload.value` if the usage of the topic is not an option.
 - **importance** (optional) Enables to handles overrides of different importance's. Default value will be `0`.
   - A message property `msg.importance`, `msg.privilege` with a valid numeric value (due to backward compatibility also `msg.priority` and `msg.prio` is possible)
   - A `boolean` value `true` is considered as numeric `1`.
