@@ -338,8 +338,9 @@ The configurable Output properties for the first output. Special configurations 
       - **5**  - sun before in window (auto trigger time will be at maximum every 10 minutes)
       - **6**  - sun in window and smooth time is set (auto trigger time will be maximum the defined smooth time)
       - **7**  - sun in window and no smooth time defined (auto trigger time will be at maximum every 5 minutes)
-- `random number (continously new)` - allows to define a random number between 0 and the given number, the number will be recalculated every time/output
-- `random number (once per day)` - allows to define a random number between 0 and the given number, the number will be recalculated only once per day
+- `random number (continously new)` - allows to define a random number between 0 and the given number, the number will be recalculated every time/output 
+ - [Base-Functions#offset](https://github.com/rdmtc/node-red-contrib-sun-position/wiki/Base-Functions#offset)
+- `random number (once per day)` - allows to define a random number between 0 and the given number, the number will be recalculated only once per day - [Base-Functions#offset](https://github.com/rdmtc/node-red-contrib-sun-position/wiki/Base-Functions#offset)
 
 ### Node Status
 
