@@ -107,6 +107,13 @@ Typical it is that there is the possibility to can add an offset or subtract an 
 
 The Offset itself must be a number which is defined direct as number or given by a flow or global context. Additional the offset could be random number then the offset will be between 0 and the given value.
 
+In some cases a random number calculated every time is not wanted. Example is an ofset for a timer. Then the offset will be different on every trigger. To thus exists a random number which will only be calculated once per day or once per week:
+![image](https://user-images.githubusercontent.com/12692680/140664746-3134fb7a-a1e3-4557-b1b6-d4d019334c3d.png)
+
+![image](https://user-images.githubusercontent.com/12692680/140664856-36a81d3f-cedd-4de4-97c3-13f8ca17ffb5.png)
+![image](https://user-images.githubusercontent.com/12692680/140664845-deb69ed0-b230-4526-9f02-03d04ee3ea8a.png)
+For the random number can be given a Number or a range. i fa number is given the Random number will be than between zero and the given number. For a range the random number will be between the lower and the higher given number.
+
 #### formats
 
 For the enhances timestamps the output format could be defined.
