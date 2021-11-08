@@ -213,14 +213,14 @@ There are basically 4 generic types of rules:
 The exact logic is as follows:
 
 1. The system evaluates from the first rule starting to the last rule of type __until__ in ascending order (or if there is no __until__ rule, then to the last rule).
-    - Rules whose condition does not apply will be skipped.
+    - Rules whose condition does not apply or which not enabled will be skipped.
     - Rules of the time type __from__ are skipped.
     - The first rule of level type __absolute__, which has no time constraint or whose time is greater than the current time, is chosen.
       - Subsequent rules are no longer considered, even if they have no time constraint.
-2. If no rule was found under 1., the system evaluates the rules in descending order from the last rule.
-    - Rules whose condition does not apply will be skipped.
+2. If no matching rule under 1. (of type __until__) was found, the system evaluates the rules of type __from__ in descending order from the last rule.
+    - Rules whose condition does not apply or which not enabled will be skipped.
     - Rules the time type __until__ to are skipped.
-    - The first rule of the level type __absolute__, which has no time constraint or whose time is smaller than the current time, is chosen.
+    - The first rule, which has no time constraint or whose time is smaller than the current time, is chosen.
       - Further rules are not evaluated, even if they have no time constraint.
 3. If no rule was found with 1st and 2nd, the default payload value for the node is used.
 
