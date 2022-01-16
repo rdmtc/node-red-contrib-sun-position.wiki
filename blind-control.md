@@ -257,7 +257,7 @@ The incoming message is changed as following:
 - `msg.topic` if a topic is defined this topic will be used, otherwise no change of the topic from the incoming message
 - `msg.payload` the payload will be set to the new blind level (numeric value)
 
-The first output will only send a message if the blind level, the slat or the topic has changed.
+The first output will only send a message if the blind level, the slat or the topic has changed. (An output to the first output can be forced if the topic contains the text `forceOutput`.)
 
 The second output will every time output a message, where the `msg.payload` property of the message object it set to the `status object`. The difference is also, that the second output will give this object every time a recalculation will is triggered, where the first output only send a message on blind position change.
 
