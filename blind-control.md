@@ -267,18 +267,19 @@ The configurable Output properties for the first output. Special configurations 
 - `blind slat` - the value of the resulting slat position as defined
 - `topic` - the resulting topic as defined, the string of the topic could have the same placeholders as `string with placeholder`.
 - `string with placeholder` a string, which could have the following placeholders:
-  - %name% - name of the node
-  - %id% - ID of the node
-  - %level% - level
-  - %levelInverse% - level, but inverse
-  - %slat% slat position
-  - %code% - `statusObject.reason.code`,
-  - %state% - `statusObject.reason.state`,
-  - %description% - `statusObject.reason.description`,
-  - %rule% - ID of the active rule (if rule was active)
-  - %mode% - current mode
-  - %topic% - `msg.topic` of the incoming (trigger) message (if available)
-  - %payload% - `msg.payload` of the incoming (trigger) message (if available)
+  - ${name} - name of the node
+  - ${id} - ID of the node
+  - ${path} - path of the node (Node-Red >=2.2; Node version >=2.0.8)
+  - ${level} - level
+  - ${levelInverse} - level, but inverse
+  - ${slat} slat position
+  - ${code} - `statusObject.reason.code`,
+  - ${state} - `statusObject.reason.state`,
+  - ${description} - `statusObject.reason.description`,
+  - ${rule} - ID of the active rule (if rule was active)
+  - ${mode} - current mode
+  - ${topic} - `msg.topic` of the incoming (trigger) message (if available)
+  - ${payload} - `msg.payload` of the incoming (trigger) message (if available)
 - `status object` a object send as `msg.payload` on second output with the following properties:
   - `statusObject.reason` - __object__ - for the reason of the current blind position
     - `statusObject.reason.code` - __number__ - representing the reason for the blind position. The possible codes are
