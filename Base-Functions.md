@@ -203,13 +203,13 @@ following Sun times will be calculated and can be chosen:
 | `civilDawn`         | dawn (morning nautical twilight ends, morning civil twilight starts)     | 6     |
 | `blueHourDawnEnd`   | blue Hour end (time for special photography photos end)                  | 4     |
 | `goldenHourDawnStart` | morning golden hour (soft light, best time for photography) starts     | -1    |
-| `sunrise`           | sunrise (top edge of the sun appears on the horizon)                     | 0.833 |
+| `sunriseStart`       | sunrise (top edge of the sun appears on the horizon)                     | 0.833 |
 | `sunriseEnd`        | sunrise ends (bottom edge of the sun touches the horizon)                | 0.3   |
 | `goldenHourDawnEnd`   | morning golden hour (soft light, best time for photography) ends       | -6    |
 | `solarNoon`         | solar noon (sun is in the highest position)                              |       |
 | `goldenHourDuskStart` | evening golden hour (soft light, best time for photography) starts     | -6    |
 | `sunsetStart`       | sunset starts (bottom edge of the sun touches the horizon)               | 0.3   |
-| `sunset`            | sunset (sun disappears below the horizon, evening civil twilight starts) | 0.833 |
+| `sunsetEnd`         | sunset (sun disappears below the horizon, evening civil twilight starts) | 0.833 |
 | `goldenHourDuskEnd` | evening golden hour (soft light, best time for photography) ends         | 1     |
 | `blueHourDuskStart` | blue Hour start (time for special photography photos starts)             | 4     |
 | `civilDusk`         | dusk (evening nautical twilight starts)                                  | 6     |
