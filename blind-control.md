@@ -242,8 +242,8 @@ Useful to know:
 - An already existing Override can only be changed if the importance of the existing is `0` (default - can always be changed) or the message object has a **importance** set with a value that is equal or greater than the existing override. If that is given the **expire**, **importance** or **position** can be changed.
   - if additional **exactImportance** is defined, then the message importance must be __equal__ to the existing importance.
 - an incoming message with `msg.mode`, `msg.payload.mode` or where the `msg.topic` contains `setMode` and the value of `msg.payload` is a valid number, will allow to set the mode of the sun control.
-  - a value of `0` will deactivate sun control, `1` will set to maximize sunlight (Winter) and `2` will set to restrict sunlight (Summer).
-  - The maximum adjustable mode is influenced by the settings of the node. The mode can not be set to restrict sunlight (`2`) if in the settings is setup only maximize sunlight (`1`).
+  - a value of `0` will deactivate sun control, `1` will set to maximize sunlight (Winter) `3` will set to minimize sunlight and `16` will set to restrict sunlight (Summer).
+  - The maximum adjustable mode is influenced by the settings of the node. The mode can not be set to restrict sunlight (`16`) if in the settings is setup only maximize sunlight (`1`).
 - A message where the topic contains `triggerOnly` or  or with an property `msg.trigger` which is true can not act as override.
 
 ### Node Output
